@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Techfiesta ’27, coming soon to NMIMS Shirpur</title>
+<meta name="description" content="The inter-NMIMS technical festival at NMIMS Shirpur. Coming soon. 18 to 20 February 2027.">
+<meta name="theme-color" content="#0c1a2c">
+<meta property="og:title" content="Techfiesta ’27, coming soon to NMIMS Shirpur">
+<meta property="og:description" content="Coming soon. 18 to 20 February 2027.">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<main>
+<section class="drive" id="top">
+<div class="stage">
+  <canvas id="road" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <p class="host">NMIMS Shirpur</p>
+    <nav aria-label="Main">
+      <a href="#distance">Your distance</a>
+      <a href="#arrive">Getting here</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1><span class="name">Techfiesta ’27</span> <span id="head">Coming soon</span></h1>
+    <p class="hero-sub">The inter-NMIMS technical festival<br><span id="dates"></span></p>
+  </div>
+
+  <p class="clock" id="clock" role="timer" aria-live="off"></p>
+
+  <div class="cards" id="cards">
+    <section class="card pick" data-step="1" aria-labelledby="pick-h">
+      <h2 id="pick-h">Nine campuses, one road</h2>
+      <p>How to reach Shirpur from the other eight. Pick yours, or keep scrolling</p>
+      <ul id="picks"></ul>
+    </section>
+  </div>
+
+  <div class="finale" data-step="10">
+    <h2>And that is Shirpur</h2>
+    <p id="finale-dates"></p>
+    <div class="actions">
+      <a class="btn btn-yellow" href="#arrive">See the campus</a>
+      <a class="btn btn-night" href="#contact">Who to call</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p class="peek-note" id="peek-note" role="status">Scroll to start driving</p>
+    <div class="actions">
+      <button class="btn btn-yellow" id="ics" type="button">Save the dates</button>
+      <button class="btn btn-night" id="peek" type="button">Hold for sunrise</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="part" id="arrive">
+  <section class="campus" aria-labelledby="campus-h">
+    <img src="/campus.webp" srcset="/campus-sm.webp 900w, /campus.webp 1600w" sizes="100vw" width="1600" height="1199" loading="lazy" decoding="async" alt="NMIMS Shirpur campus from the air, with its red-roofed entrance, solar panels and the Tapi river behind">
+    <div class="gantry">
+      <p class="gantry-hi" lang="mr">शिरपूर</p>
+      <h2 id="campus-h">Shirpur <span>0</span></h2>
+      <address>SVKM’s NMIMS, Mukesh Patel Technology Park<br>Babulde, Bank of Tapi River, Mumbai-Agra Road<br>Shirpur, Dhule, Maharashtra 425405</address>
+      <div class="actions">
+        <a class="btn btn-white" id="open-maps" target="_blank" rel="noreferrer">Open in Google Maps</a>
+        <button class="btn btn-sign" id="copy" type="button">Copy address</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="arrive" aria-labelledby="arrive-h">
+    <div class="arrive-map"><svg id="local" role="img" aria-label="Map of Shirpur with the campus beside NH-52, on the north bank of the Tapi river"></svg></div>
+    <div class="arrive-side">
+      <h2 id="arrive-h">The last stretch</h2>
+      <p class="lede">Shirpur has no railway station of its own. These are the nearest places to get down, with the road distance to the gate</p>
+      <ul class="stops" id="stops"></ul>
+    </div>
+  </section>
+
+</div>
+
+<div class="part" id="distance">
+  <section class="route" aria-labelledby="route-h">
+    <div class="route-side">
+      <h2 id="route-h">How far are you from Shirpur</h2>
+      <p class="lede">Pick your city, or drop a pin on the map. Every line is a real road route to the campus gate</p>
+      <div class="finder">
+        <label for="city">Starting from</label>
+        <input id="city" type="text" autocomplete="off" spellcheck="false" placeholder="City" role="combobox" aria-expanded="true" aria-controls="cities" aria-autocomplete="list">
+        <button class="btn btn-sign" id="locate" type="button">Use my location</button>
+      </div>
+      <ul class="board" id="cities" role="listbox" aria-label="Cities and road distance"></ul>
+      <p class="note" id="route-note" role="status"></p>
+    </div>
+    <div class="route-map">
+      <svg id="india" role="img" aria-label="Road routes from fifty Indian cities meeting at Shirpur"></svg>
+      <div class="readout" aria-live="polite">
+        <svg class="stone" viewBox="0 0 200 250" aria-hidden="true">
+          <path class="stone-side" d="M22 250V108a84 84 0 0 1 168 0v142z"/>
+          <path class="stone-face" d="M10 250V100a84 84 0 0 1 168 0v150z"/>
+          <path class="stone-cap" d="M10 104v-4a84 84 0 0 1 168 0v4z"/>
+          <text x="94" y="80" class="stone-hi">शिरपूर</text>
+          <text x="94" y="178" class="stone-km" id="stone-km">375</text>
+          <text x="94" y="218" class="stone-unit">km</text>
+        </svg>
+        <div>
+          <h3 id="r-name">Mumbai</h3>
+          <p id="r-detail"></p>
+          <a id="r-link" target="_blank" rel="noreferrer">Open directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="part" id="contact">
+  <section class="call" aria-labelledby="call-h">
+    <div class="truck">
+      <div class="truck-top">
+        <span class="flower" aria-hidden="true"></span>
+        <h2 id="call-h">Phone before you leave</h2>
+        <span class="flower" aria-hidden="true"></span>
+      </div>
+      <div class="doors">
+        <div class="door"><h3>Faculty</h3><ul id="c-faculty"></ul></div>
+        <div class="door door-mid"><h3>Executive team</h3><ul id="c-executives"></ul></div>
+        <div class="door"><h3>College</h3><ul id="c-college"></ul></div>
+      </div>
+      <button class="horn" id="horn" type="button"><span>Horn</span><span class="ok">OK</span><span>Please</span></button>
+      <div class="bumper">
+        <span class="lamp" aria-hidden="true"></span>
+        <p class="plate">MH 18 TF 2027</p>
+        <span class="lamp" aria-hidden="true"></span>
+      </div>
+      <div class="under" aria-hidden="true"><i></i><i></i></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <p id="socials"></p>
+  <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>, routes by OSRM. Drive times are for a car without traffic. Trains and buses were checked in December 2026, so look them up again before you book</p>
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
